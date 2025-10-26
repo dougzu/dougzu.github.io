@@ -55,7 +55,7 @@
     <h1 class="post-title p-name" itemprop="name headline">Ozone: Custom Analog Wrist Watch</h1>
     <p class="post-meta">
       <time class="dt-published" datetime="2025-06-08T00:00:00-05:00" itemprop="datePublished">Jun 8, 2025
-      </time></p>
+      </time>• <a href="https://github.com/dougzu/Ozone-One">Repository</a></p>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
@@ -70,7 +70,7 @@
     - [The Dial](#the-dial) -->
 
 <!-- ## Summary -->
-<p>I recently finished designing and assembling Ozone, a custom wrist watch for daily wear. Ozone is not only my first attempt at making a watch, but also my first mechanically-oriented project where aesthetics are the focus. Most of my other projects are focussed on function. Overall, I am pleased with how it came out.</p>
+<p>I recently finished designing and assembling Ozone, a custom quartz wrist watch for daily wear. Ozone is not only my first attempt at making a watch, but also my first mechanically-oriented project where form matters just as much as function. Most of my other projects focus solely on function. Overall, I am pleased with how it came out.</p>
 
 <!--  -->
 <p><!--  -->
@@ -85,18 +85,18 @@
       padding: 0;
       width: 50%;
     ">
-    <img src="/assets/projects/ozone1/images///Ozone1_Top.jpeg" alt="" style="display: block; height: auto; margin: auto;" />
+    <img src="/assets/projects/ozone1/images///ozone_on_stand_angled.jpeg" alt="" style="display: block; height: auto; margin: auto;" />
   </div>
   
 </figure>
 <p><!-- caption="Test Caption" figure_counter=figure_counter %} -->
 <!--  --></p>
 
-<p>I have intentionally kept Ozone very simple. The watch does not have any complications to tell you the month, date, or day of the week. It does not have any buttons or usable moving parts except for the crown. All it does is tell you the current hour and minute. I will likely make another watch in the future, and on that one, maybe include some other useful functionality. But for now, this was the right place to start.</p>
+<p>I have intentionally kept Ozone’s design simple. The watch does not have any complications to tell you the month, date, or day of the week. It does not have any buttons or usable moving parts except for the crown. All it does is tell you the current hour and minute. I will likely make another watch in the future, and on that one, maybe include some other useful functionality. But for now, this was the right place to start.</p>
 
 <p>While I designed and sourced everything in the watch, it was not feasible for me to manufacture everything. For example, while I designed the watch case, it was machined by JLC. The dial and internal retention pieces were simple enough to design and 3D print on my own. Smaller pieces such as the crown, watch hands, and movement, were sourced and purchased individually.</p>
 
-<p>What follows are some notes on the project. These are meant as a reference for future-me, in case I decide to make another watch. But maybe someone else will find them interesting.</p>
+<p>What follows are some notes on the project. These are meant as a reference for future-me, in case I decide to make another watch, but maybe someone else will find them interesting. The BOM and design files can be found on the project’s <a href="https://github.com/dougzu/Ozone-One">Git repo</a>.</p>
 
 <h2 id="anatomy-of-my-watch">Anatomy of my Watch</h2>
 <p>Ozone is composed of the following parts:</p>
@@ -295,9 +295,11 @@ The inner diameter of the case, where the The bezel around the crystal is nomina
 <h3 id="the-dial">The Dial</h3>
 <p>One of the more challenging parts of the project ended up being the watch dial. As mentioned above, dials usually have feet that slot into dedicated mounting holes in the movement, joining the two together. My original plan was to find dial blanks with feet that fit my movement, to paint the blanks, and then use waterslide paper to create the dial pattern. However, I couldn’t find any dial blanks with feet that fit. I had expected this would be the case, so my backup option was going to be to buy normal blanks and try soldering feet to them. I was unsure how reliably I could get the feet aligned and firmly attached, but I thought I’d try since I had seen others do it online. But when I went to add dial blanks to my Esslinger cart during an order, the dial blanks I had planned to purchase turned out to be unavailable.</p>
 
-<p>Frustrated, I decided to try something different. I 3D printed a thin dial, without feet, on my FDM printer. I then did some light surface preparation and spray painted the part white. Finally, I used waterslide paper to transfer my dial pattern onto the printed part. To install the dial, I used a small piece of double-sided tape to keep the movement and dial “secured” and then carefully installed them as a unit. Without the feet, it was critical to get the rotation of the dial and movement correct on the first try.</p>
+<p>Frustrated, I took a different approach. I purchased some thin aluminum sheet metal from Home Depot and roughly cut a piece about the size of a dial out of it. I then used a dremel to grind away at the edges, until the dial fit into the case. From here, I lightly sanded the metal until it was smooth and clean. I applied several coats of spray-paint, sanding between each coat, until the dial was white. I applied a clear coat on top and used waterslide paper to transfer my dial pattern onto the printed part. The result looked pretty good. It was hard to tell that the dial pattern wasn’t painted directly on the dial. The biggest tell-tale was the resolution that my friend’s laser-jet printer could achieve when printing onto the waterslide paper.</p>
 
-<p>The resulting dial works well enough that I can wear the watch, but it is not amazing. When quickly checking the time, it looks okay. But under close inspection, you can see multiple defects in the dial. Because my surface prep was rushed, when looking at the dial closely, you can see that the surface is not perfectly smooth. This has also resulted in the waterslide paper losing cohesion with the dial and small air pockets forming. These defects actually aren’t noticeable during everyday wear. But they are obvious under any amount of scrutiny.</p>
+<p>To install the dial, I used a small piece of double-sided tape to keep the movement and dial “secured” and then carefully installed them as a unit. Without the feet, it was critical to get the rotation of the dial and movement correct on the first try.</p>
+
+<p>The resulting dial works pretty well. Under close inspection, it’s obviously not a professional watch. But during daily use, and even quick inspection, I think that it is satisfactory.</p>
 
 <!--  -->
 <p><!--  -->
@@ -312,59 +314,10 @@ The inner diameter of the case, where the The bezel around the crystal is nomina
       padding: 0;
       width: 75%;
     ">
-    <img src="/assets/projects/ozone1/images///final_front_zoomed.jpeg" alt="" style="display: block; height: auto; margin: auto;" />
+    <img src="/assets/projects/ozone1/images///ozone_top.jpeg" alt="" style="display: block; height: auto; margin: auto;" />
   </div>
   
 </figure>
-<!--  -->
-<p><!--  -->
-<!--  --></p>
-
-<!--  -->
-
-<figure id="fig-" style="margin: 2em auto; text-align: center;">
-  <div style="
-      display: inline-block;
-      border: 3px solid #000;
-      padding: 0;
-      width: 75%;
-    ">
-    <img src="/assets/projects/ozone1/images///final_front_zoomed_2.jpeg" alt="" style="display: block; height: auto; margin: auto;" />
-  </div>
-  
-</figure>
-
-<p>Another problem with this technique has to do with the waterslide paper. When printed, I noticed small white cracks forming in the middle of the ink. I tried a few different ways of eliminating these, such as playing with printer settings, but I haven’t been successful. The internet implies that this could be caused by low quality waterslide paper. These are, again, not really visible during normal wear and are only noticed when inspecting the watch.</p>
-
-<p>I am currently exploring some other options for manufacturing the dial. I considered metal FDM printing the dials, which would also allow me to emboss the dial marks, but ran into problems with the necessary thickness of the dial. I cannot easily change the dial thickness without ordering a new case because of the part tolerances. Currently, I am talking to small laser engraving businesses in my area to see if laser engraved aluminum would be feasible. I’ll update this write-up when I finally have a solution to my liking.</p>
-
-<!-- 
-I was not able to find any dial blanks with feet that fit my movement. 
-
-One of the more complex parts of this project to get aesthetically pleasing was the watch dial. Dials usually have feet that slot into dedicated locations on the movement, joining the two together. However, I couldn't find any dial blanks with feet that fit my movement. So, ...
-
-I was originally going to purchase footless dial blanks from Eesligner and then use spray paint and water transfer paper to get my desired design onto the blank. But, the blanks I was looking at on Eeslinger became unavailable and still haven't returned. So, I shifted my plans a little. I first tried using water transfer paper to transfer my dial design onto a spray-painted blank that I FDM printed out of PLA. This worked well enough for me to start wearing the watch, but wasn't amazing. The problem was that, under the right lighting, you could see the thin water-transfer film on the print still. This is probably largely because of poor surface preparation on my part. Also, a white "crackled" line appeard on all of the letting that I printed. This white line existed as soon as printed the paper. Some sources on the internet seemed to think this could be the result of using cheap, low-quality transfer paper. 
-
-I could probably have resolved the above issues with more time and experimentation, but this design also lacked the ability to make clean embossed fiduals on the dial, which I really wanted. A friend suggested I may be able to get a dial FDM printed out of metal. I submitted a design to JLC, but they said the design wouldn't be manufacturable due to the thin walls. 
-
-Another friend suggest laser-etching some sheet metal. ...
-
-
-The case is composed of three parts: The front, the back, and the crown tube.
-
-
-
-
-### The Dial
-
-
-The front 
-### Assembly
-Once all of the individual pieces are collected, assembly is easy.  The dial and movement are then joined with some double-side tape and placed into the movement compartment. The PLA retention piece slots on top of the movement and the stem is inserted from the side. The rear case can then be screwed into place and the watch crown installed. 
-
-Installing the hands is a little bit of a pain because of how small everything is. But, with patience, the can be set into place. 
-
-Finally, the I-gasket is set nicely in the crystal compartment and the crystal press fits into it. No glue is necessary. -->
 
 
   </div><a class="u-url" href="/projects/ozone1" hidden></a>
@@ -384,7 +337,7 @@ Finally, the I-gasket is set nicely in the crystal compartment and the crystal p
           <li class="p-name">dougz.info</li></ul>
       </div>
 
-      <div class="footer-col footer-col-2"><ul class="social-media-list"></ul>
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/dougzu"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">dougzu</span></a></li><li><a href="https://www.linkedin.com/in/douglas-zuercher"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#linkedin"></use></svg> <span class="username">douglas-zuercher</span></a></li></ul>
 </div>
 
       <div class="footer-col footer-col-3">
