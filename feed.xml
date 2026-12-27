@@ -1,4 +1,98 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.5">Jekyll</generator><link href="https://dougz.info/feed.xml" rel="self" type="application/atom+xml" /><link href="https://dougz.info/" rel="alternate" type="text/html" /><updated>2025-10-26T11:23:24-05:00</updated><id>https://dougz.info/feed.xml</id><title type="html">dougz.info</title><subtitle>A site where I show off recent projects, discuss neat things I have learned, and be a nerd.</subtitle><entry><title type="html">Ozone: Custom Analog Wrist Watch</title><link href="https://dougz.info/projects/ozone1" rel="alternate" type="text/html" title="Ozone: Custom Analog Wrist Watch" /><published>2025-06-08T00:00:00-05:00</published><updated>2025-06-08T00:00:00-05:00</updated><id>https://dougz.info/projects/Ozone-1-Watch</id><content type="html" xml:base="https://dougz.info/projects/ozone1"><![CDATA[<!--  -->
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.5">Jekyll</generator><link href="https://dougz.info/feed.xml" rel="self" type="application/atom+xml" /><link href="https://dougz.info/" rel="alternate" type="text/html" /><updated>2026-12-27T08:26:49-06:00</updated><id>https://dougz.info/feed.xml</id><title type="html">dougz.info</title><subtitle>A site where I show off recent projects, discuss neat things I have learned, and be a nerd.</subtitle><entry><title type="html">I2S and RP2040 PIO</title><link href="https://dougz.info/other/sd-xlr3-audio-devboard" rel="alternate" type="text/html" title="I2S and RP2040 PIO" /><published>2025-11-29T00:00:00-06:00</published><updated>2025-11-29T00:00:00-06:00</updated><id>https://dougz.info/other/I2S-and-RP2040-PIO</id><content type="html" xml:base="https://dougz.info/other/sd-xlr3-audio-devboard"><![CDATA[<p>I recently had the opportunity to explore</p>
+
+<h2 id="i2s">I2S</h2>
+
+<p>The I2S protocol is composed of three standard signals: A bit clock (BCK), a left-right clock (LRCLK), and a data (DATA) signal. Sometimes, a fourth clock (which I will call SCK) is used to synchronize the chips that are communicating with each other.</p>
+
+<p>Data for both the left and right channels (if two channels are used) is carried on the DATA line and is clocked in on rising edges of the bit clock. The MSB is always transmitted first.</p>
+
+<p>The left-right clock runs at the audio sampling frequency and determines whether sampled data is intended the left audio channel or right audio channel. When LRCLK is low, data is for the left channel. When it is high, data is for the right channel.</p>
+
+<p>Audio data is sampled on each edge of the bit clock.</p>
+
+<p>The bit clock is used for sampling the audio data. On every rising edge, the receiver reads the DATA signal.</p>
+
+<h2 id="the-pio">The PIO</h2>
+
+<p>There are many out there for how I2S can be transmitted via the RP2040 PIO. Most examples assume BCK and LRCLK are placed on consecutive GPIO pins, allowing them to be controlled simultaneously via <code class="language-plaintext highlighter-rouge">sideset</code> instructions. In my case, the BCK and LRCLK signals do not come from consecutive GPIO pins, so most examples don’t work for me.</p>
+
+<p>In implementation of I2S, I use <code class="language-plaintext highlighter-rouge">sideset</code> for the BCK clock and <code class="language-plaintext highlighter-rouge">set</code> for LRCLK. A downside of this implementation is I am not able to achieve a 50% duty cycle for BCK. For my application, this has not mattered. The I2S spec does not dictate the BCK duty cycle, so the specifics on whether this is OK or not depends on the specifications layed out in the receiver datasheet.</p>
+
+<pre><code class="language-C">.program i2s_tx
+.side_set 1  ; sideset bit0 = BCK (GPIO27)
+
+/*
+   Generates:
+     - LRCK: toggles every 32 BCK pulses
+     - BCK:  50% duty, 32 pulses per LRCK half-period (64 per full frame)
+
+   No data output; you hold SDIN = 0 with a GPIO.
+*/
+
+/*
+    Left Frame: 98 clock cycles
+    Right Frame: 99 clock cycles (+1 extra cycle for jump back to start)
+    Total:       197 clock cycles
+
+    Fs = 48 kHz
+    Fpio = 197*Fs = 9.456 MHz
+    Fsys = 125 MHz
+    clkdiv = Fsys/Fpio = 13.21912
+    uint32_t clkdiv_int = 13
+    uint8_t clkdiv_dec = ROUND((13.21912 - 13) * 256) = 56
+    
+    One loop achieves x+1 iterations. So left_frame gets 31 + 1dummy BCK edges. Same for right_frame.
+
+*/
+
+.wrap_target
+left_frame:
+    pull              side 0      ; get LEFT sample (32-bit word in OSR) 
+    set pins, 0       side 0      ; LRCK = 0 (left)
+    set x, 30         side 0      ; we'll do 32 pulses: 1 outside loop + 31 inside
+
+    ; First BCK pulse (no X decrement yet)
+    nop               side 1      ; BCK high
+    nop               side 0      ; BCK low
+
+left_loop:
+    out pins, 1       side 0
+    nop               side 1      ; BCK high
+    jmp x-- left_loop side 0      ; BCK low, 31 pulses via X from 31→0
+
+    ; ---- Right frame ----
+    pull              side 0      ; get LEFT sample (32-bit word in OSR)
+    set pins, 1       side 0      ; LRCK = 1 (right)
+    set x, 30         side 0
+
+    ; First BCK pulse
+    nop               side 1
+    nop               side 0
+
+right_loop:
+    out pins, 1       side 0
+    nop               side 1
+    jmp x-- right_loop side 0
+
+    jmp left_frame    side 0      ; repeat forever
+.wrap
+</code></pre>
+
+<p>a bit clock (BCK), a word-select</p>
+
+<p>This is a development board I have made to support testing the hardware and firmware for a larger project I am working on. The devboard reads .WAV files off an SD card and outputs line-level audio onto an XLR3 connector. If plugged into a computer, hitting the “Upload” button causes the devboard to make itself look like a mass storage device, allowing you to edit the contents of the SD card without having to remove it from the devboard. Clicking the “Upload” button again puts the devboard back into standby mode.</p>
+
+<p>Most of the hardware and firmware for this project are new to me. On the firmware side, I have extremely limited experience writing code for the RP2040 using the Pico SDK, zero prior experience using its PIO, and very little USB experience. On the hardware side, while I’ve never actually implemented an audio signal chain before, so I’m sure there is plenty that I don’t know I don’t know.</p>
+
+<p>What follows is a high-level discussion of the project and some notes for future me.</p>
+
+<h2 id="hardware">Hardware</h2>
+<h3 id="mcu-and-interface">MCU and Interface</h3>
+<h3 id="analog-signal-chain">Analog Signal Chain</h3>
+<p>The heart of the devboard is an RP2040 MCU. The MCU</p>
+
+<h2 id="firmware">Firmware</h2>
+<p>I expected the firmware to be much more complex,</p>]]></content><author><name></name></author><category term="other" /><summary type="html"><![CDATA[]]></summary></entry><entry><title type="html">Ozone: Custom Analog Wrist Watch</title><link href="https://dougz.info/projects/ozone1" rel="alternate" type="text/html" title="Ozone: Custom Analog Wrist Watch" /><published>2025-06-08T00:00:00-05:00</published><updated>2025-06-08T00:00:00-05:00</updated><id>https://dougz.info/projects/Ozone-1-Watch</id><content type="html" xml:base="https://dougz.info/projects/ozone1"><![CDATA[<!--  -->
 
 <!-- ## On This Page
 1. [Summary](#summary)
